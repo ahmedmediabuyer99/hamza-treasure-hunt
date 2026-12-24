@@ -7,17 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --bg-gradient: linear-gradient(135deg, #38bdf8 0%, #34d399 55%, #facc15 100%);
       --card-bg: rgba(255, 255, 255, 0.96);
-      --primary: #ff9800;
-      --primary-dark: #e65100;
-      --success: #4caf50;
-      --success-dark: #2e7d32;
-      --danger: #f44336;
-      --blue: #2196f3;
-      --purple: #9c27b0;
-      --text: #2c3e50;
-      --gold: #ffd700;
+      --primary: #f97316;
+      --primary-dark: #c2410c;
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --danger: #ef4444;
+      --blue: #0284c7;
+      --purple: #7c3aed;
+      --text: #1e293b;
+      --gold: #eab308;
     }
 
     * {
@@ -44,10 +44,10 @@
 
     /* Header */
     header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       padding: 12px 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -61,35 +61,42 @@
     .hero-badge {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .avatar {
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #66bb6a, #2e7d32);
+      background: linear-gradient(135deg, #4ade80, #15803d);
       border: 3px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      font-size: 28px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
       cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .hero-info h1 {
       margin: 0;
-      font-size: 1.05rem;
-      color: #1a237e;
+      font-size: 1.08rem;
+      color: #0f172a;
       line-height: 1.2;
     }
 
     .hero-info p {
       margin: 2px 0 0;
       font-size: 0.78rem;
-      color: #546e7a;
-      font-weight: 700;
+      color: #0284c7;
+      font-weight: 800;
     }
 
     .stats-bar {
@@ -100,8 +107,8 @@
     }
 
     .stat-pill {
-      background: #fff8e1;
-      border: 2px solid #ffe082;
+      background: #fefce8;
+      border: 2px solid #fde047;
       border-radius: 50px;
       padding: 5px 12px;
       font-weight: 900;
@@ -109,83 +116,64 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      color: #854d0e;
     }
 
     .btn-welcome {
-      background: linear-gradient(135deg, #ab47bc, #7b1fa2);
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
       border: none;
       border-radius: 50px;
-      padding: 6px 14px;
+      padding: 7px 14px;
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.85rem;
       cursor: pointer;
-      box-shadow: 0 3px 0 #4a148c;
-      transition: transform 0.1s;
+      box-shadow: 0 3px 0 #9a3412;
     }
-    .btn-welcome:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #4a148c;
-    }
+    .btn-welcome:active { transform: translateY(2px); box-shadow: 0 1px 0 #9a3412; }
 
-    /* Main Container */
     main {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* Islands Tabs */
-    .islands-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /* Mode Switcher */
+    .mode-switcher {
+      display: flex;
+      justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
-
-    .island-tab {
-      background: rgba(255, 255, 255, 0.88);
+    .mode-btn {
+      background: rgba(255,255,255,0.9);
       border: 3px solid transparent;
-      border-radius: 16px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    }
-
-    .island-tab.active {
-      background: #fff;
-      border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(255, 152, 0, 0.35);
-    }
-
-    .island-tab .icon {
-      font-size: 1.6rem;
-      display: block;
-    }
-
-    .island-tab .name {
-      font-size: 0.85rem;
+      border-radius: 50px;
+      padding: 9px 20px;
+      font-family: inherit;
       font-weight: 900;
-      color: #37474f;
+      font-size: 0.98rem;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.2s;
     }
-
-    .island-tab .range {
-      font-size: 0.72rem;
-      color: #78909c;
-      font-weight: 700;
+    .mode-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border-color: #bae6fd;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
     }
 
     /* Progress Bar */
     .progress-wrap {
-      background: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.9);
       border-radius: 20px;
       padding: 10px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.08);
     }
     .progress-label {
@@ -194,86 +182,159 @@
       font-size: 0.85rem;
       font-weight: 800;
       margin-bottom: 6px;
-      color: #1a237e;
+      color: #0f172a;
     }
     .progress-bar-bg {
-      background: #e0e0e0;
+      background: #e2e8f0;
       height: 16px;
       border-radius: 20px;
       overflow: hidden;
     }
     .progress-bar-fill {
-      background: linear-gradient(90deg, #ff9800, #ffd700, #4caf50);
+      background: linear-gradient(90deg, #f97316, #facc15, #22c55e);
       height: 100%;
       width: 0%;
       transition: width 0.5s ease;
       border-radius: 20px;
     }
 
-    /* Stations Map Grid */
-    .map-card {
+    /* Panels */
+    .panel-card {
       background: var(--card-bg);
       border-radius: 24px;
       padding: 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      margin-bottom: 16px;
     }
 
-    .map-title {
+    /* Dictionary View */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      gap: 12px;
+    }
+    .letter-tile {
+      background: linear-gradient(135deg, #fff, #f0f9ff);
+      border: 3px solid #7dd3fc;
+      border-radius: 20px;
+      padding: 13px 8px;
       text-align: center;
-      margin: 0 0 16px;
-      font-size: 1.3rem;
-      color: #1565c0;
+      cursor: pointer;
+      transition: transform 0.15s;
+      box-shadow: 0 4px 0 #38bdf8;
     }
+    .letter-tile:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .letter-tile .big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1.1;
+    }
+    .letter-tile .sound-hint {
+      font-size: 0.78rem;
+      color: #15803d;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .letter-tile .preview-e { font-size: 1.35rem; margin-top: 4px; }
 
+    .words-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .word-card {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .word-card:active { transform: scale(0.96); }
+    .word-card .emoji { font-size: 2.3rem; }
+    .word-card .en-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0;
+    }
+    .word-card .ar-word { font-size: 0.9rem; font-weight: 800; color: #15803d; }
+    .word-card .tap-listen { font-size: 0.72rem; color: #0284c7; margin-top: 4px; font-weight: 700; }
+
+    /* Islands Tabs */
+    .islands-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .island-tab {
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid transparent;
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .island-tab.active {
+      background: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.3);
+    }
+    .island-tab .icon { font-size: 1.5rem; display: block; }
+    .island-tab .name { font-size: 0.85rem; font-weight: 900; color: #1e293b; }
+    .island-tab .range { font-size: 0.72rem; color: #64748b; font-weight: 700; }
+
+    /* Stations Grid */
     .stations-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
       gap: 12px;
       justify-items: center;
     }
-
     .station-btn {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      border: 4px solid #cfd8dc;
-      background: #eceff1;
-      color: #90a4ae;
+      border: 4px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #94a3b8;
       font-family: 'Fredoka', 'Cairo', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: not-allowed;
       position: relative;
-      transition: transform 0.15s, box-shadow 0.15s;
     }
-
     .station-btn.unlocked {
-      background: linear-gradient(135deg, #ffb74d, #ff9800);
+      background: linear-gradient(135deg, #fb923c, #f97316);
       border-color: #fff;
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 5px 0 #e65100, 0 8px 15px rgba(0,0,0,0.18);
+      box-shadow: 0 5px 0 #c2410c;
       animation: pulse 1.8s infinite;
     }
-
     .station-btn.completed {
-      background: linear-gradient(135deg, #66bb6a, #43a047);
+      background: linear-gradient(135deg, #4ade80, #16a34a);
       border-color: var(--gold);
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 5px 0 #1b5e20, 0 6px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 5px 0 #15803d;
       animation: none;
     }
-
     .station-btn .badge {
       position: absolute;
       bottom: -6px;
       right: -4px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       background: #fff;
       border-radius: 50%;
       width: 24px;
@@ -289,7 +350,7 @@
       50% { transform: scale(1.06); }
     }
 
-    /* Quiz Modal */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -300,26 +361,24 @@
       justify-content: center;
       padding: 16px;
       z-index: 200;
+      overflow-y: auto;
     }
-    .modal-overlay.show {
-      display: flex;
-    }
+    .modal-overlay.show { display: flex; }
 
     .modal-card {
       background: #fff;
       border-radius: 28px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
       position: relative;
-      border: 5px solid #ffd54f;
+      border: 5px solid #facc15;
       animation: popIn 0.25s ease;
     }
-
     @keyframes popIn {
-      from { transform: scale(0.8); opacity: 0; }
+      from { transform: scale(0.85); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
@@ -327,7 +386,7 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: #eceff1;
+      background: #f1f5f9;
       border: none;
       width: 38px;
       height: 38px;
@@ -335,13 +394,13 @@
       font-size: 1.2rem;
       cursor: pointer;
       font-weight: 900;
-      color: #455a64;
+      color: #475569;
     }
 
     .station-label {
       display: inline-block;
-      background: #e3f2fd;
-      color: #1565c0;
+      background: #e0f2fe;
+      color: #0369a1;
       padding: 4px 14px;
       border-radius: 50px;
       font-weight: 800;
@@ -350,15 +409,16 @@
     }
 
     .question-visual {
-      font-size: 4.5rem;
+      font-size: 3.8rem;
       margin: 10px 0;
       line-height: 1.2;
-    }
-
-    .question-text {
-      font-size: 1.25rem;
+      color: #0f172a;
       font-weight: 900;
-      color: #263238;
+    }
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #1e293b;
       margin: 8px 0 14px;
     }
 
@@ -366,31 +426,25 @@
       display: flex;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-
     .btn-sound {
       border: none;
       border-radius: 50px;
       padding: 8px 16px;
       font-family: inherit;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      color: #fff;
       display: flex;
       align-items: center;
       gap: 6px;
-      color: #fff;
     }
-    .btn-sound.ar {
-      background: #26a69a;
-      box-shadow: 0 3px 0 #00796b;
-    }
-    .btn-sound.en-btn {
-      background: #29b6f6;
-      box-shadow: 0 3px 0 #0288d1;
-    }
+    .btn-sound.ar { background: #16a34a; box-shadow: 0 3px 0 #15803d; }
+    .btn-sound.en-btn { background: #0284c7; box-shadow: 0 3px 0 #0369a1; }
+    .btn-sound.phonics { background: #f97316; box-shadow: 0 3px 0 #c2410c; }
 
     .options-grid {
       display: grid;
@@ -398,100 +452,78 @@
       gap: 12px;
       margin-bottom: 14px;
     }
-
     .option-btn {
-      background: #f5f5f5;
-      border: 3px solid #e0e0e0;
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
       border-radius: 18px;
-      padding: 16px 10px;
+      padding: 15px 10px;
       font-family: 'Fredoka', 'Cairo', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: #263238;
+      color: #1e293b;
       cursor: pointer;
-      box-shadow: 0 4px 0 #bdbdbd;
-      transition: all 0.12s;
-    }
-    .option-btn:hover {
-      background: #fff8e1;
-      border-color: #ffca28;
-    }
-    .option-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #bdbdbd;
+      box-shadow: 0 4px 0 #94a3b8;
     }
     .option-btn.correct {
-      background: #4caf50;
-      border-color: #2e7d32;
+      background: #22c55e;
+      border-color: #15803d;
       color: #fff;
-      box-shadow: 0 4px 0 #1b5e20;
+      box-shadow: 0 4px 0 #166534;
     }
     .option-btn.wrong {
-      background: #ffebee;
-      border-color: #ef5350;
-      color: #c62828;
-      animation: shake 0.35s;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #b91c1c;
     }
 
     .feedback-box {
-      min-height: 52px;
+      min-height: 50px;
       border-radius: 14px;
       padding: 10px 14px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f1f8e9;
-      color: #33691e;
+      background: #f0fdf4;
+      color: #166534;
       visibility: hidden;
     }
-    .feedback-box.show {
-      visibility: visible;
-    }
+    .feedback-box.show { visibility: visible; }
     .feedback-box.hint {
-      background: #fff3e0;
-      color: #e65100;
-      border: 2px dashed #ff9800;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 2px dashed #fb923c;
     }
 
     .next-btn {
       margin-top: 14px;
-      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      background: linear-gradient(135deg, #22c55e, #15803d);
       color: #fff;
       border: none;
       border-radius: 50px;
       padding: 12px 28px;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 0 #1b5e20;
+      box-shadow: 0 4px 0 #166534;
       display: none;
     }
-    .next-btn.show {
-      display: inline-block;
-    }
+    .next-btn.show { display: inline-block; }
 
-    /* Footer Controls */
     .footer-actions {
       text-align: center;
-      margin-top: 18px;
+      margin-top: 14px;
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
     }
     .btn-secondary {
-      background: rgba(255,255,255,0.9);
-      border: 2px solid #90a4ae;
-      color: #37474f;
+      background: rgba(255,255,255,0.92);
+      border: 2px solid #64748b;
+      color: #1e293b;
       border-radius: 50px;
       padding: 8px 16px;
       font-family: inherit;
@@ -500,41 +532,8 @@
       cursor: pointer;
     }
 
-    /* Certificate Modal */
-    .cert-card {
-      background: linear-gradient(135deg, #fffde7, #fff8e1);
-      border: 8px double #ffb300;
-      border-radius: 24px;
-      padding: 28px 20px;
-      max-width: 560px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-      position: relative;
-    }
-    .cert-title {
-      font-size: 1.8rem;
-      color: #e65100;
-      margin: 8px 0;
-    }
-    .cert-name {
-      font-size: 1.6rem;
-      color: #1565c0;
-      font-weight: 900;
-      background: #e3f2fd;
-      display: inline-block;
-      padding: 6px 24px;
-      border-radius: 50px;
-      margin: 10px 0;
-      border: 2px solid #90caf9;
-    }
-
-    canvas#confetti {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 300;
-    }
+    .hidden { display: none !important; }
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 300; }
   </style>
 </head>
 <body>
@@ -543,7 +542,9 @@
 
   <header>
     <div class="hero-badge">
-      <div class="avatar" onclick="speakWelcome()" title="اضغط لسماع الترحيب">👦</div>
+      <div class="avatar" onclick="speakWelcome()" title="اضغط لسماع الترحيب">
+        👦
+      </div>
       <div class="hero-info">
         <h1>البطل حمزة أحمد جابر</h1>
         <p>رحلة البحث عن الكنز • 100 تحدي</p>
@@ -551,29 +552,48 @@
     </div>
 
     <div class="stats-bar">
-      <div class="stat-pill" title="النقاط">⭐ <span id="scoreVal">0</span></div>
-      <div class="stat-pill" title="المفاتيح">🔑 <span id="keysVal">0</span>/100</div>
+      <div class="stat-pill">⭐ <span id="scoreVal">0</span></div>
+      <div class="stat-pill">🔑 <span id="keysVal">0</span>/100</div>
       <button class="btn-welcome" onclick="speakWelcome()">🔊 أهلاً يا حمزة</button>
     </div>
   </header>
 
   <main>
-    <div class="progress-wrap">
-      <div class="progress-label">
-        <span>تقدم المغامرة</span>
-        <span id="progressText">0% (0 من 100 محطة)</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
-      </div>
+    <div class="mode-switcher">
+      <button class="mode-btn active" id="tabQuiz" onclick="switchMode('quiz')">🗺️ خريطة الكنز (100 محطة)</button>
+      <button class="mode-btn" id="tabDict" onclick="switchMode('dict')">📚 قاموس الحروف والكلمات الناطق</button>
     </div>
 
-    <div class="islands-nav" id="islandsNav"></div>
+    <!-- QUIZ MODE -->
+    <section id="quizSection">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>تقدم البطل حمزة</span>
+          <span id="progressText">0% (0 من 100 محطة)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
 
-    <div class="map-card">
-      <h2 class="map-title" id="mapTitle">جزيرة الغابة 🌴</h2>
-      <div class="stations-grid" id="stationsGrid"></div>
-    </div>
+      <div class="islands-nav" id="islandsNav"></div>
+
+      <div class="panel-card">
+        <h2 style="text-align:center;margin:0 0 16px;color:#0369a1;" id="mapTitle">جزيرة الغابة 🌴</h2>
+        <div class="stations-grid" id="stationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- DICTIONARY MODE -->
+    <section id="dictSection" class="hidden">
+      <div class="panel-card">
+        <h2 style="text-align:center;margin:0 0 6px;color:#0369a1;">📚 قاموس الحروف والكلمات (A - Z)</h2>
+        <p style="text-align:center;margin:0 0 16px;color:#475569;font-weight:700;font-size:0.95rem;">
+          اضغط يا حمزة على أي حرف لسماع اسمه وصوته، واضغط على أي كلمة لسماع نطقها!
+        </p>
+        <div class="dict-grid" id="dictGrid"></div>
+      </div>
+    </section>
 
     <div class="footer-actions">
       <button class="btn-secondary" onclick="showCertificate()">🏆 شهادة البطل حمزة</button>
@@ -591,6 +611,7 @@
       <div class="audio-buttons">
         <button class="btn-sound ar" id="btnSpeakAr">🗣️ اسمع بالعربي</button>
         <button class="btn-sound en-btn" id="btnSpeakEn">🔊 Listen in English</button>
+        <button class="btn-sound phonics" id="btnSpeakPhonics">🎵 صوت الحرف</button>
       </div>
       <div class="options-grid" id="optionsGrid"></div>
       <div class="feedback-box" id="feedbackBox"></div>
@@ -598,51 +619,68 @@
     </div>
   </div>
 
+  <!-- Dictionary Letter Detail Modal -->
+  <div class="modal-overlay" id="dictModal">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeDict()">✕</button>
+      <div class="station-label" id="dictBadge">حرف A</div>
+      <div class="question-visual en" id="dictBigLetter">A a</div>
+      <div id="dictPhonicsDesc" style="font-weight:900;color:#15803d;font-size:1.1rem;margin-bottom:10px;"></div>
+      <div class="audio-buttons">
+        <button class="btn-sound en-btn" id="btnDictLetter">🔊 اسم الحرف</button>
+        <button class="btn-sound phonics" id="btnDictPhonics">🎵 صوت الحرف</button>
+      </div>
+      <div class="words-list" id="dictWordsList"></div>
+      <button class="next-btn show" style="background:linear-gradient(135deg,#0284c7,#0369a1);box-shadow:0 4px 0 #1e3a8a;" onclick="closeDict()">إغلاق والعودة للقاموس</button>
+    </div>
+  </div>
+
   <!-- Certificate Modal -->
   <div class="modal-overlay" id="certModal">
-    <div class="cert-card">
+    <div class="modal-card" style="background:linear-gradient(135deg,#fffde7,#fef9c3);border:8px double #eab308;">
       <button class="close-btn" onclick="closeCert()">✕</button>
-      <div style="font-size:3.5rem;">🏆🎉👑</div>
-      <div class="cert-title">شهادة تفوق وبطولة</div>
-      <p style="font-size:1.05rem;font-weight:700;margin:4px 0;">تُمنح هذه الشهادة الذهبية إلى المغامر الذكي</p>
-      <div class="cert-name">حمزة أحمد جابر</div>
-      <p id="certStats" style="font-size:1rem;font-weight:700;color:#455a64;margin:12px 0;">
-        لقد جمع 0 مفتاحاً و 0 نقطة في رحلة الحروف الإنجليزية!
-      </p>
+      <div style="font-size:3.2rem;">🏆🎉👑</div>
+      <div style="font-size:1.7rem;color:#c2410c;font-weight:900;margin:6px 0;">شهادة تفوق وبطولة</div>
+      <p style="font-weight:700;margin:4px 0;">تُمنح هذه الشهادة الذهبية إلى المغامر الذكي</p>
+      <div style="display:inline-block;background:#e0f2fe;color:#0369a1;padding:8px 24px;border-radius:50px;font-size:1.5rem;font-weight:900;margin:10px 0;border:2px solid #7dd3fc;">
+        حمزة أحمد جابر
+      </div>
+      <p id="certStats" style="font-weight:700;color:#334155;margin:12px 0;"></p>
       <button class="next-btn show" onclick="closeCert()">إكمال المغامرة 🚀</button>
     </div>
   </div>
 
   <script>
-    // Alphabet Data (A-Z)
     const ALPHABET = [
-      { l: 'A', s: 'a', w: 'Apple', ar: 'تفاحة', e: '🍎' },
-      { l: 'B', s: 'b', w: 'Ball', ar: 'كرة', e: '⚽' },
-      { l: 'C', s: 'c', w: 'Cat', ar: 'قطة', e: '🐱' },
-      { l: 'D', s: 'd', w: 'Dog', ar: 'كلب', e: '🐶' },
-      { l: 'E', s: 'e', w: 'Elephant', ar: 'فيل', e: '🐘' },
-      { l: 'F', s: 'f', w: 'Fish', ar: 'سمكة', e: '🐟' },
-      { l: 'G', s: 'g', w: 'Grapes', ar: 'عنب', e: '🍇' },
-      { l: 'H', s: 'h', w: 'House', ar: 'منزل', e: '🏠' },
-      { l: 'I', s: 'i', w: 'Ice cream', ar: 'آيس كريم', e: '🍦' },
-      { l: 'J', s: 'j', w: 'Juice', ar: 'عصير', e: '🧃' },
-      { l: 'K', s: 'k', w: 'Key', ar: 'مفتاح', e: '🔑' },
-      { l: 'L', s: 'l', w: 'Lion', ar: 'أسد', e: '🦁' },
-      { l: 'M', s: 'm', w: 'Monkey', ar: 'قرد', e: '🐒' },
-      { l: 'N', s: 'n', w: 'Nest', ar: 'عش', e: '🪺' },
-      { l: 'O', s: 'o', w: 'Orange', ar: 'برتقالة', e: '🍊' },
-      { l: 'P', s: 'p', w: 'Penguin', ar: 'بطريق', e: '🐧' },
-      { l: 'Q', s: 'q', w: 'Queen', ar: 'ملكة', e: '👑' },
-      { l: 'R', s: 'r', w: 'Rabbit', ar: 'أرنب', e: '🐰' },
-      { l: 'S', s: 's', w: 'Sun', ar: 'شمس', e: '☀️' },
-      { l: 'T', s: 't', w: 'Turtle', ar: 'سلحفاة', e: '🐢' },
-      { l: 'U', s: 'u', w: 'Umbrella', ar: 'مظلة', e: '☂️' },
-      { l: 'V', s: 'v', w: 'Van', ar: 'شاحنة', e: '🚐' },
-      { l: 'W', s: 'w', w: 'Whale', ar: 'حوت', e: '🐋' },
-      { l: 'X', s: 'x', w: 'Xylophone', ar: 'إكسليفون', e: '🎶' },
-      { l: 'Y', s: 'y', w: 'Yoyo', ar: 'يويو', e: '🪀' },
-      { l: 'Z', s: 'z', w: 'Zebra', ar: 'حمار وحشي', e: '🦓' }
+      { l:'A', s:'a', ph:'أَه / æ', phEn:'ah', words:[{w:'Apple',ar:'تفاحة',e:'🍎'},{w:'Ant',ar:'نملة',e:'🐜'},{w:'Airplane',ar:'طائرة',e:'✈️'},{w:'Alligator',ar:'تمساح',e:'🐊'}] },
+      { l:'B', s:'b', ph:'بُ / b', phEn:'buh', words:[{w:'Ball',ar:'كرة',e:'⚽'},{w:'Bear',ar:'دب',e:'🐻'},{w:'Boat',ar:'قارب',e:'⛵'},{w:'Banana',ar:'موزة',e:'🍌'}] },
+      { l:'C', s:'c', ph:'كْ / k', phEn:'kuh', words:[{w:'Cat',ar:'قطة',e:'🐱'},{w:'Car',ar:'سيارة',e:'🚗'},{w:'Cow',ar:'بقرة',e:'🐮'},{w:'Cake',ar:'كعكة',e:'🎂'}] },
+      { l:'D', s:'d', ph:'دْ / d', phEn:'duh', words:[{w:'Dog',ar:'كلب',e:'🐶'},{w:'Duck',ar:'بطة',e:'🦆'},{w:'Drum',ar:'طبلة',e:'🥁'},{w:'Dino',ar:'ديناصور',e:'🦕'}] },
+      { l:'E', s:'e', ph:'إِه / ɛ', phEn:'eh', words:[{w:'Elephant',ar:'فيل',e:'🐘'},{w:'Egg',ar:'بيضة',e:'🥚'},{w:'Ear',ar:'أذن',e:'👂'},{w:'Eagle',ar:'نسر',e:'🦅'}] },
+      { l:'F', s:'f', ph:'فْ / f', phEn:'fuh', words:[{w:'Fish',ar:'سمكة',e:'🐟'},{w:'Frog',ar:'ضفدع',e:'🐸'},{w:'Fox',ar:'ثعلب',e:'🦊'},{w:'Flower',ar:'زهرة',e:'🌸'}] },
+      { l:'G', s:'g', ph:'جْ / g', phEn:'guh', words:[{w:'Goat',ar:'ماعز',e:'🐐'},{w:'Grapes',ar:'عنب',e:'🍇'},{w:'Giraffe',ar:'زرافة',e:'🦒'},{w:'Gift',ar:'هدية',e:'🎁'}] },
+      { l:'H', s:'h', ph:'هـْ / h', phEn:'huh', words:[{w:'Horse',ar:'حصان',e:'🐴'},{w:'House',ar:'منزل',e:'🏠'},{w:'Hat',ar:'قبعة',e:'🎩'},{w:'Hand',ar:'يد',e:'✋'}] },
+      { l:'I', s:'i', ph:'إِ / ɪ', phEn:'ih', words:[{w:'Ice cream',ar:'آيس كريم',e:'🍦'},{w:'Igloo',ar:'بيت ثلجي',e:'🧊'},{w:'Insect',ar:'حشرة',e:'🐞'},{w:'Island',ar:'جزيرة',e:'🏝️'}] },
+      { l:'J', s:'j', ph:'دْج / dʒ', phEn:'juh', words:[{w:'Juice',ar:'عصير',e:'🧃'},{w:'Jet',ar:'طائرة نفاثة',e:'JET'.toLowerCase() === 'jet' ? '🛩️' : '🛩️'}] },
+      { l:'K', s:'k', ph:'كْ / k', phEn:'kuh', words:[{w:'Key',ar:'مفتاح',e:'🔑'},{w:'Kite',ar:'طائرة ورقية',e:'🪁'},{w:'Kangaroo',ar:'كنغر',e:'🦘'},{w:'King',ar:'ملك',e:'🤴'}] },
+      { l:'L', s:'l', ph:'لْ / l', phEn:'luh', words:[{w:'Lion',ar:'أسد',e:'🦁'},{w:'Lemon',ar:'ليمونة',e:'🍋'},{w:'Leaf',ar:'ورقة شجر',e:'🍃'},{w:'Lamp',ar:'مصباح',e:'💡'}] },
+      { l:'M', s:'m', ph:'مْ / m', phEn:'muh', words:[{w:'Monkey',ar:'قرد',e:'🐒'},{w:'Moon',ar:'قمر',e:'🌙'},{w:'Milk',ar:'حليب',e:'🥛'},{w:'Mouse',ar:'فأر',e:'🐭'}] },
+      { l:'N', s:'n', ph:'نْ / n', phEn:'nuh', words:[{w:'Nest',ar:'عش',e:'🪺'},{w:'Nose',ar:'أنف',e:'👃'},{w:'Nut',ar:'بندق',e:'🥜'},{w:'Night',ar:'ليل',e:'🌃'}] },
+      { l:'O', s:'o', ph:'أُ / ɒ', phEn:'ah-o', words:[{w:'Orange',ar:'برتقالة',e:'🍊'},{w:'Owl',ar:'بومة',e:'🦉'},{w:'Octopus',ar:'أخطبوط',e:'🐙'},{w:'Ox',ar:'ثور',e:'🐂'}] },
+      { l:'P', s:'p', ph:'پْ / p', phEn:'puh', words:[{w:'Penguin',ar:'بطريق',e:'🐧'},{w:'Panda',ar:'باندا',e:'🐼'},{w:'Pizza',ar:'بيتزا',e:'🍕'},{w:'Pig',ar:'خنزير صغير',e:'🐷'}] },
+      { l:'Q', s:'q', ph:'كُو / kw', phEn:'kwuh', words:[{w:'Queen',ar:'ملكة',e:'👑'},{w:'Quiet',ar:'هادئ',e:'🤫'},{w:'Quilt',ar:'لحاف',e:'🛏️'},{w:'Quail',ar:'سمانة',e:'🐦'}] },
+      { l:'R', s:'r', ph:'رْ / r', phEn:'ruh', words:[{w:'Rabbit',ar:'أرنب',e:'🐰'},{w:'Rocket',ar:'صاروخ',e:'🚀'},{w:'Robot',ar:'روبوت',e:'🤖'},{w:'Rainbow',ar:'قوس قزح',e:'🌈'}] },
+      { l:'S', s:'s', ph:'سْ / s', phEn:'suh', words:[{w:'Sun',ar:'شمس',e:'☀️'},{w:'Star',ar:'نجمة',e:'⭐'},{w:'Snake',ar:'ثعبان',e:'🐍'},{w:'Ship',ar:'سفينة',e:'🚢'}] },
+      { l:'T', s:'t', ph:'تْ / t', phEn:'tuh', words:[{w:'Turtle',ar:'سلحفاة',e:'🐢'},{w:'Tiger',ar:'نمر',e:'🐯'},{w:'Train',ar:'قطار',e:'🚂'},{w:'Tree',ar:'شجرة',e:'🌳'}] },
+      { l:'U', s:'u', ph:'أَ / ʌ', phEn:'uh', words:[{w:'Umbrella',ar:'مظلة',e:'☂️'},{w:'Up',ar:'أعلى',e:'⬆️'},{w:'Unicorn',ar:'يونيكورن',e:'🦄'},{w:'Urn',ar:'جرة',e:'🏺'}] },
+      { l:'V', s:'v', ph:'ڤْ / v', phEn:'vuh', words:[{w:'Van',ar:'شاحنة',e:'🚐'},{w:'Violin',ar:'كمان',e:'🎻'},{w:'Volcano',ar:'بركان',e:'🌋'},{w:'Vest',ar:'سترة',e:'🦺'}] },
+      { l:'W', s:'w', ph:'وْ / w', phEn:'wuh', words:[{w:'Whale',ar:'حوت',e:'🐋'},{w:'Wolf',ar:'ذئب',e:'🐺'},{w:'Watermelon',ar:'بطيخ',e:'🍉'},{w:'Watch',ar:'ساعة',e:'⌚'}] },
+      { l:'X', s:'x', ph:'كْسْ / ks', phEn:'ks', words:[{w:'Xylophone',ar:'إكسليفون',e:'🎶'},{w:'Box',ar:'صندوق',e:'📦'},{w:'Fox',ar:'ثعلب',e:'🦊'},{w:'Six',ar:'ستة',e:'6️⃣'}] },
+      { l:'Y', s:'y', ph:'يْ / j', phEn:'yuh', words:[{w:'Yoyo',ar:'يويو',e:'🪀'},{w:'Yak',ar:'ثور التبت',e:'🐃'},{w:'Yarn',ar:'خيط صوف',e:'🧶'},{w:'Yellow',ar:'أصفر',e:'💛'}] },
+      { l:'Z', s:'z', ph:'زْ / z', phEn:'zuh', words:[{w:'Zebra',ar:'حمار وحشي',e:'🦓'},{w:'Zoo',ar:'حديقة حيوان',e:'🦁'},{w:'Zero',ar:'صفر',e:'0️⃣'},{w:'Zigzag',ar:'متعرج',e:'⚡'}] }
     ];
+    // Ensure J has 4 words
+    ALPHABET[9].words = [{w:'Juice',ar:'عصير',e:'🧃'},{w:'Jet',ar:'طائرة نفاثة',e:'🛩️'},{w:'Jam',ar:'مربى',e:'🍓'},{w:'Jeep',ar:'سيارة جيب',e:'🚙'}];
 
     const ISLANDS = [
       { id: 0, name: 'جزيرة الغابة', icon: '🌴', start: 0, end: 19 },
@@ -652,43 +690,43 @@
       { id: 4, name: 'جزيرة الكنز', icon: '🏰', start: 80, end: 99 }
     ];
 
-    // Generate 100 Deterministic Questions
     const QUESTIONS = [];
     for (let i = 0; i < 100; i++) {
       const idx = i % 26;
       const item = ALPHABET[idx];
-      const type = i % 4; // 0: emoji->letter, 1: capital->small, 2: sound->letter, 3: sequence/next letter
+      const wObj = item.words[Math.floor(i / 26) % item.words.length];
+      const type = i % 4;
 
-      // Helper for 3 unique distractors
       const getDistractors = (correctVal, field) => {
         const set = new Set([correctVal]);
         let step = 3;
         while (set.size < 4) {
-          const dIdx = (idx + step + i) % 26;
-          set.add(ALPHABET[dIdx][field]);
+          set.add(ALPHABET[(idx + step + i) % 26][field]);
           step += 2;
         }
-        return Array.from(set).sort((a, b) => (a.charCodeAt(0) + i) % 7 - (b.charCodeAt(0) + i) % 7);
+        return Array.from(set).sort((a,b) => (a.charCodeAt(0) + i) % 7 - (b.charCodeAt(0) + i) % 7);
       };
 
       if (type === 0) {
         QUESTIONS.push({
           id: i,
-          visual: item.e,
-          textAr: `يا حمزة، ما هو الحرف الذي تبدأ به كلمة ${item.ar} (${item.w})؟`,
-          speakAr: `يا حمزة، ما هو الحرف الذي تبدأ به كلمة ${item.ar}؟`,
-          speakEn: `${item.w}, ${item.l}`,
+          visual: wObj.e,
+          textAr: `يا حمزة، ما هو الحرف الذي تبدأ به كلمة ${wObj.ar} (${wObj.w})؟`,
+          speakAr: `يَا حَمْزَة، مَا هُوَ الْحَرْفُ الَّذِي تَبْدَأُ بِهِ كَلِمَةُ ${wObj.ar}؟`,
+          speakEn: `${wObj.w}, ${item.l}`,
+          speakPh: `${item.l} says ${item.phEn}`,
           options: getDistractors(item.l, 'l'),
           answer: item.l,
-          hint: `تلميح: كلمة ${item.w} تبدأ بالحرف ${item.l} ${item.s}!`
+          hint: `تلميح: كلمة ${wObj.w} تبدأ بالحرف ${item.l} ${item.s}!`
         });
       } else if (type === 1) {
         QUESTIONS.push({
           id: i,
           visual: `<span class="en">${item.l}</span>`,
           textAr: `أين أخو الحرف الكبير ${item.l} (الحرف الصغير)؟`,
-          speakAr: `يا بطل حمزة، أين الحرف الصغير للحرف ${item.l}؟`,
+          speakAr: `يَا بَطَل حَمْزَة، أَيْنَ الْحَرْفُ الصَّغِيرُ لِلْحَرْفِ ${item.l}؟`,
           speakEn: `Small ${item.l}`,
+          speakPh: `${item.l} says ${item.phEn}`,
           options: getDistractors(item.s, 's'),
           answer: item.s,
           hint: `تلميح: ابحث عن الشكل الصغير للحرف ${item.l} وهو (${item.s})`
@@ -698,44 +736,43 @@
           id: i,
           visual: '🎧',
           textAr: `استمع جيداً يا حمزة واضغط على الحرف الذي سمعته!`,
-          speakAr: `استمع إلى الصوت الإنجليزي واختر الحرف الصحيح يا حمزة`,
-          speakEn: `${item.l}... ${item.w}`,
+          speakAr: `اسْتَمِعْ إِلَى الصَّوْتِ الْإِنْجِلِيزِيِّ وَاخْتَرِ الْحَرْفَ الصَّحِيحَ يَا حَمْزَة`,
+          speakEn: `${item.l}... ${wObj.w}`,
+          speakPh: `${item.phEn}`,
           options: getDistractors(item.l, 'l'),
           answer: item.l,
-          hint: `تلميح: الكلمة هي ${item.w} (${item.ar}) وتبدأ بالحرف ${item.l}!`
+          hint: `تلميح: الكلمة هي ${wObj.w} (${wObj.ar}) وتبدأ بالحرف ${item.l}!`
         });
       } else {
-        const nextIdx = (idx + 1) % 26;
-        const nextItem = ALPHABET[nextIdx];
+        const nextItem = ALPHABET[(idx + 1) % 26];
         QUESTIONS.push({
           id: i,
           visual: `<span class="en">${item.l} ➜ ?</span>`,
           textAr: `أي حرف يأتي بعد الحرف ${item.l} يا بطل؟`,
-          speakAr: `يا حمزة، ما هو الحرف الذي يأتي بعد ${item.l}؟`,
+          speakAr: `يَا حَمْزَة، مَا هُوَ الْحَرْفُ الَّذِي يَأْتِي بَعْدَ ${item.l}؟`,
           speakEn: `After ${item.l}, comes ${nextItem.l}`,
+          speakPh: `${nextItem.phEn}`,
           options: (() => {
             const set = new Set([nextItem.l]);
             let step = 2;
             while (set.size < 4) {
-              set.add(ALPHABET[(nextIdx + step + i) % 26].l);
+              set.add(ALPHABET[(idx + 1 + step + i) % 26].l);
               step += 3;
             }
-            return Array.from(set).sort((a, b) => (a.charCodeAt(0) + i) % 5 - (b.charCodeAt(0) + i) % 5);
+            return Array.from(set).sort((a,b) => (a.charCodeAt(0) + i) % 5 - (b.charCodeAt(0) + i) % 5);
           })(),
           answer: nextItem.l,
-          hint: `تلميح: بعد ${item.l} يأتي حرف ${nextItem.l} مثل كلمة ${nextItem.w} ${nextItem.e}`
+          hint: `تلميح: بعد ${item.l} يأتي حرف ${nextItem.l} مثل كلمة ${nextItem.words[0].w} ${nextItem.words[0].e}`
         });
       }
     }
 
-    // State with LocalStorage
-    const STORAGE_KEY = 'hamza_treasure_100_v1';
+    const STORAGE_KEY = 'hamza_treasure_v2_100';
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
       score: 0,
       completed: [],
       unlockedMax: 0
     };
-
     let currentIsland = 0;
     let activeStationId = 0;
 
@@ -743,51 +780,144 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Web Audio API Sound Effects
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playTone(freq, duration, type = 'sine') {
+    function playTone(freq, dur, type='sine') {
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-
-    function playSuccessSound() {
+    function playSuccess() {
       playTone(523.25, 0.12);
-      setTimeout(() => playTone(659.25, 0.12), 110);
-      setTimeout(() => playTone(783.99, 0.25), 220);
+      setTimeout(() => playTone(659.25, 0.12), 100);
+      setTimeout(() => playTone(783.99, 0.25), 200);
+    }
+    function playWrong() {
+      playTone(220, 0.16, 'triangle');
+      setTimeout(() => playTone(180, 0.22, 'triangle'), 150);
     }
 
-    function playWrongSound() {
-      playTone(220, 0.18, 'triangle');
-      setTimeout(() => playTone(180, 0.25, 'triangle'), 160);
+    // Smart Natural Voice Engine
+    let cachedVoices = [];
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
     }
 
-    // Speech Synthesis
-    function speak(text, lang = 'ar-EG') {
+    function pickBestVoice(lang) {
+      if (!cachedVoices.length) loadVoices();
+      const isEn = lang.startsWith('en');
+      const candidates = cachedVoices.filter(v =>
+        isEn ? v.lang.toLowerCase().startsWith('en') : v.lang.toLowerCase().startsWith('ar')
+      );
+      if (!candidates.length) return null;
+      const score = (v) => {
+        const n = (v.name || '').toLowerCase();
+        const l = (v.lang || '').toLowerCase();
+        let s = 0;
+        if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 50;
+        if (n.includes('google')) s += 35;
+        if (n.includes('microsoft') && (n.includes('salma') || n.includes('shakir') || n.includes('aria') || n.includes('jenny') || n.includes('zira'))) s += 30;
+        if (n.includes('samantha') || n.includes('karen') || n.includes('moira') || n.includes('laila') || n.includes('mariam') || n.includes('tarik')) s += 25;
+        if (isEn && l === 'en-us') s += 15;
+        if (isEn && l === 'en-gb') s += 12;
+        if (!isEn && l === 'ar-eg') s += 20;
+        if (!isEn && l === 'ar-sa') s += 15;
+        if (!v.localService) s += 5;
+        return s;
+      };
+      candidates.sort((a, b) => score(b) - score(a));
+      return candidates[0];
+    }
+
+    function speak(text, lang='ar-EG', rate=0.92, pitch=1.05) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang;
-      u.rate = lang.startsWith('en') ? 0.85 : 0.95;
-      u.pitch = 1.05;
+      const best = pickBestVoice(lang);
+      if (best) {
+        u.voice = best;
+        u.lang = best.lang;
+      } else {
+        u.lang = lang;
+      }
+      u.rate = lang.startsWith('en') ? Math.min(rate, 0.88) : rate;
+      u.pitch = pitch;
+      u.volume = 1;
       window.speechSynthesis.speak(u);
     }
 
     function speakWelcome() {
-      speak('أهلاً بك يا بطل حمزة أحمد جابر! هل أنت مستعد لرحلة البحث عن الكنز؟ هيا بنا نجمع المفاتيح الذهبية!', 'ar-EG');
+      speak('أَهْلاً بِكَ يَا بَطَل حَمْزَة أَحْمَد جَابِر! هَلْ أَنْتَ مُسْتَعِدٌّ لِرِحْلَةِ الْبَحْثِ عَنِ الْكَنْزِ؟', 'ar-EG', 0.94, 1.1);
     }
 
-    // UI Rendering
+    function switchMode(mode) {
+      document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
+      document.getElementById('tabDict').classList.toggle('active', mode === 'dict');
+      document.getElementById('quizSection').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('dictSection').classList.toggle('hidden', mode !== 'dict');
+    }
+
+    function renderDictionary() {
+      const grid = document.getElementById('dictGrid');
+      grid.innerHTML = '';
+      ALPHABET.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'letter-tile';
+        div.innerHTML = `
+          <div class="big">${item.l} ${item.s}</div>
+          <div class="sound-hint">صوته: ${item.ph}</div>
+          <div class="preview-e">${item.words[0].e}</div>
+        `;
+        div.onclick = () => openDictLetter(idx);
+        grid.appendChild(div);
+      });
+    }
+
+    function openDictLetter(idx) {
+      const item = ALPHABET[idx];
+      document.getElementById('dictBadge').textContent = `حرف ${item.l} (${item.s})`;
+      document.getElementById('dictBigLetter').textContent = `${item.l} ${item.s}`;
+      document.getElementById('dictPhonicsDesc').textContent = `صوت الحرف التقريبي: ${item.ph}`;
+      document.getElementById('btnDictLetter').onclick = () => speak(`Letter ${item.l}`, 'en-US', 0.85);
+      document.getElementById('btnDictPhonics').onclick = () => speak(`${item.l} says ${item.phEn}`, 'en-US', 0.8);
+
+      const list = document.getElementById('dictWordsList');
+      list.innerHTML = '';
+      item.words.forEach(wd => {
+        const card = document.createElement('div');
+        card.className = 'word-card';
+        card.innerHTML = `
+          <div class="emoji">${wd.e}</div>
+          <div class="en-word">${wd.w}</div>
+          <div class="ar-word">${wd.ar}</div>
+          <div class="tap-listen">🔊 اضغط للنطق</div>
+        `;
+        card.onclick = () => speak(`${wd.w}`, 'en-US', 0.82);
+        list.appendChild(card);
+      });
+
+      document.getElementById('dictModal').classList.add('show');
+      speak(`${item.l}, as in ${item.words[0].w}`, 'en-US', 0.85);
+    }
+
+    function closeDict() {
+      document.getElementById('dictModal').classList.remove('show');
+    }
+
     function renderAll() {
       document.getElementById('scoreVal').textContent = state.score;
       document.getElementById('keysVal').textContent = state.completed.length;
@@ -795,21 +925,16 @@
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('progressText').textContent = `${pct}% (${state.completed.length} من 100 محطة)`;
 
-      // Islands
       const nav = document.getElementById('islandsNav');
       nav.innerHTML = '';
       ISLANDS.forEach(isl => {
         const div = document.createElement('div');
         div.className = 'island-tab' + (isl.id === currentIsland ? ' active' : '');
         div.innerHTML = `<span class="icon">${isl.icon}</span><div class="name">${isl.name}</div><div class="range">محطة ${isl.start + 1} - ${isl.end + 1}</div>`;
-        div.onclick = () => {
-          currentIsland = isl.id;
-          renderAll();
-        };
+        div.onclick = () => { currentIsland = isl.id; renderAll(); };
         nav.appendChild(div);
       });
 
-      // Stations Grid
       const isl = ISLANDS[currentIsland];
       document.getElementById('mapTitle').textContent = `${isl.name} ${isl.icon}`;
       const grid = document.getElementById('stationsGrid');
@@ -820,9 +945,7 @@
         const isUnlocked = i <= state.unlockedMax || isDone;
         btn.className = 'station-btn' + (isDone ? ' completed' : (isUnlocked ? ' unlocked' : ''));
         btn.innerHTML = `${i + 1}<span class="badge">${isDone ? '🔑' : (isUnlocked ? '⭐' : '🔒')}</span>`;
-        if (isUnlocked) {
-          btn.onclick = () => openQuiz(i);
-        }
+        if (isUnlocked) btn.onclick = () => openQuiz(i);
         grid.appendChild(btn);
       }
     }
@@ -839,8 +962,9 @@
       fb.textContent = '';
       document.getElementById('nextBtn').className = 'next-btn';
 
-      document.getElementById('btnSpeakAr').onclick = () => speak(q.speakAr, 'ar-EG');
-      document.getElementById('btnSpeakEn').onclick = () => speak(q.speakEn, 'en-US');
+      document.getElementById('btnSpeakAr').onclick = () => speak(q.speakAr, 'ar-EG', 0.94, 1.06);
+      document.getElementById('btnSpeakEn').onclick = () => speak(q.speakEn, 'en-US', 0.85, 1.05);
+      document.getElementById('btnSpeakPhonics').onclick = () => speak(q.speakPh, 'en-US', 0.8, 1.05);
 
       const optsGrid = document.getElementById('optionsGrid');
       optsGrid.innerHTML = '';
@@ -853,28 +977,25 @@
       });
 
       document.getElementById('quizModal').classList.add('show');
-      setTimeout(() => speak(q.speakEn, 'en-US'), 250);
+      setTimeout(() => speak(q.speakEn, 'en-US', 0.85, 1.05), 250);
     }
 
     function checkAnswer(selected, btnEl, q) {
       const fb = document.getElementById('feedbackBox');
       if (selected === q.answer) {
         btnEl.classList.add('correct');
-        playSuccessSound();
+        playSuccess();
         launchConfetti(35);
         fb.className = 'feedback-box show';
         fb.textContent = '🎉 أحسنت يا بطل حمزة! إجابة صحيحة وحصلت على مفتاح ذهبي 🔑';
-        speak('أحسنت يا بطل حمزة! إجابة ممتازة!', 'ar-EG');
+        speak('أَحْسَنْتَ يَا بَطَل حَمْزَة! إِجَابَةٌ مُمْتَازَة!', 'ar-EG', 0.95, 1.12);
 
-        // Disable all option buttons
         document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
 
         if (!state.completed.includes(q.id)) {
           state.completed.push(q.id);
           state.score += 10;
-          if (q.id + 1 > state.unlockedMax && q.id + 1 < 100) {
-            state.unlockedMax = q.id + 1;
-          }
+          if (q.id + 1 > state.unlockedMax && q.id + 1 < 100) state.unlockedMax = q.id + 1;
           saveState();
           renderAll();
         }
@@ -882,14 +1003,14 @@
         if (q.id < 99) {
           document.getElementById('nextBtn').classList.add('show');
         } else {
-          setTimeout(showCertificate, 900);
+          setTimeout(showCertificate, 800);
         }
       } else {
         btnEl.classList.add('wrong');
-        playWrongSound();
+        playWrong();
         fb.className = 'feedback-box show hint';
         fb.textContent = `💡 ${q.hint}`;
-        speak('حاول مرة أخرى يا حمزة، أنت ذكي وستنجح!', 'ar-EG');
+        speak('حَاوِلْ مَرَّةً أُخْرَى يَا حَمْزَة، أَنْتَ ذَكِيٌّ وَسَتَنْجَحُ!', 'ar-EG', 0.92, 1.05);
       }
     }
 
@@ -900,8 +1021,8 @@
     function goNextStation() {
       if (activeStationId < 99) {
         const nextId = activeStationId + 1;
-        const targetIsland = ISLANDS.find(isl => nextId >= isl.start && nextId <= isl.end);
-        if (targetIsland) currentIsland = targetIsland.id;
+        const isl = ISLANDS.find(x => nextId >= x.start && nextId <= x.end);
+        if (isl) currentIsland = isl.id;
         renderAll();
         openQuiz(nextId);
       } else {
@@ -913,8 +1034,8 @@
     function showCertificate() {
       document.getElementById('certStats').textContent = `لقد جمع ${state.completed.length} مفتاحاً ذهبياً و ${state.score} نقطة في رحلة الحروف الإنجليزية!`;
       document.getElementById('certModal').classList.add('show');
-      launchConfetti(100);
-      speak('ألف مبروك للبطل حمزة أحمد جابر! استمر في التألق والنجاح!', 'ar-EG');
+      launchConfetti(90);
+      speak('أَلْفُ مَبْرُوكٍ لِلْبَطَلِ حَمْزَة أَحْمَد جَابِر! اسْتَمِرَّ فِي التَّأَلُّقِ وَالنَّجَاحِ!', 'ar-EG', 0.94, 1.14);
     }
 
     function closeCert() {
@@ -930,20 +1051,15 @@
       }
     }
 
-    // Simple Confetti
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
-
-    function launchConfetti(count = 50) {
-      const colors = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff', '#e040fb'];
-      for (let i = 0; i < count; i++) {
+    function launchConfetti(count=45) {
+      const colors = ['#f97316', '#facc15', '#22c55e', '#0284c7', '#a855f7'];
+      for (let i=0; i<count; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: -10,
@@ -955,7 +1071,6 @@
       }
       if (particles.length <= count) animateConfetti();
     }
-
     function animateConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach((p, i) => {
@@ -968,7 +1083,7 @@
       if (particles.length > 0) requestAnimationFrame(animateConfetti);
     }
 
-    // Init
+    renderDictionary();
     renderAll();
   </script>
 </body>
