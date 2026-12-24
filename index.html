@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رحلة البحث عن الكنز - البطل حمزة أحمد جابر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --primary: #ff9800;
+      --primary-dark: #e65100;
+      --success: #4caf50;
+      --success-dark: #2e7d32;
+      --danger: #f44336;
+      --blue: #2196f3;
+      --purple: #9c27b0;
+      --text: #2c3e50;
+      --gold: #ffd700;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Fredoka', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .en {
+      font-family: 'Fredoka', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #66bb6a, #2e7d32);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .hero-info h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #1a237e;
+      line-height: 1.2;
+    }
+
+    .hero-info p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: #546e7a;
+      font-weight: 700;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #fff8e1;
+      border: 2px solid #ffe082;
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    }
+
+    .btn-welcome {
+      background: linear-gradient(135deg, #ab47bc, #7b1fa2);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #4a148c;
+      transition: transform 0.1s;
+    }
+    .btn-welcome:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #4a148c;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Islands Tabs */
+    .islands-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .island-tab {
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid transparent;
+      border-radius: 16px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .island-tab.active {
+      background: #fff;
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 152, 0, 0.35);
+    }
+
+    .island-tab .icon {
+      font-size: 1.6rem;
+      display: block;
+    }
+
+    .island-tab .name {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #37474f;
+    }
+
+    .island-tab .range {
+      font-size: 0.72rem;
+      color: #78909c;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255,255,255,0.85);
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1a237e;
+    }
+    .progress-bar-bg {
+      background: #e0e0e0;
+      height: 16px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #ff9800, #ffd700, #4caf50);
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 20px;
+    }
+
+    /* Stations Map Grid */
+    .map-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .map-title {
+      text-align: center;
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+      color: #1565c0;
+    }
+
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .station-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid #cfd8dc;
+      background: #eceff1;
+      color: #90a4ae;
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: not-allowed;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .station-btn.unlocked {
+      background: linear-gradient(135deg, #ffb74d, #ff9800);
+      border-color: #fff;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #e65100, 0 8px 15px rgba(0,0,0,0.18);
+      animation: pulse 1.8s infinite;
+    }
+
+    .station-btn.completed {
+      background: linear-gradient(135deg, #66bb6a, #43a047);
+      border-color: var(--gold);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1b5e20, 0 6px 12px rgba(0,0,0,0.15);
+      animation: none;
+    }
+
+    .station-btn .badge {
+      position: absolute;
+      bottom: -6px;
+      right: -4px;
+      font-size: 1rem;
+      background: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Quiz Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 28px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      position: relative;
+      border: 5px solid #ffd54f;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #eceff1;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 900;
+      color: #455a64;
+    }
+
+    .station-label {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .question-visual {
+      font-size: 4.5rem;
+      margin: 10px 0;
+      line-height: 1.2;
+    }
+
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #263238;
+      margin: 8px 0 14px;
+    }
+
+    .audio-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sound {
+      border: none;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+    .btn-sound.ar {
+      background: #26a69a;
+      box-shadow: 0 3px 0 #00796b;
+    }
+    .btn-sound.en-btn {
+      background: #29b6f6;
+      box-shadow: 0 3px 0 #0288d1;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      background: #f5f5f5;
+      border: 3px solid #e0e0e0;
+      border-radius: 18px;
+      padding: 16px 10px;
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #263238;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #bdbdbd;
+      transition: all 0.12s;
+    }
+    .option-btn:hover {
+      background: #fff8e1;
+      border-color: #ffca28;
+    }
+    .option-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #bdbdbd;
+    }
+    .option-btn.correct {
+      background: #4caf50;
+      border-color: #2e7d32;
+      color: #fff;
+      box-shadow: 0 4px 0 #1b5e20;
+    }
+    .option-btn.wrong {
+      background: #ffebee;
+      border-color: #ef5350;
+      color: #c62828;
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-box {
+      min-height: 52px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f8e9;
+      color: #33691e;
+      visibility: hidden;
+    }
+    .feedback-box.show {
+      visibility: visible;
+    }
+    .feedback-box.hint {
+      background: #fff3e0;
+      color: #e65100;
+      border: 2px dashed #ff9800;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1b5e20;
+      display: none;
+    }
+    .next-btn.show {
+      display: inline-block;
+    }
+
+    /* Footer Controls */
+    .footer-actions {
+      text-align: center;
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.9);
+      border: 2px solid #90a4ae;
+      color: #37474f;
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Certificate Modal */
+    .cert-card {
+      background: linear-gradient(135deg, #fffde7, #fff8e1);
+      border: 8px double #ffb300;
+      border-radius: 24px;
+      padding: 28px 20px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .cert-title {
+      font-size: 1.8rem;
+      color: #e65100;
+      margin: 8px 0;
+    }
+    .cert-name {
+      font-size: 1.6rem;
+      color: #1565c0;
+      font-weight: 900;
+      background: #e3f2fd;
+      display: inline-block;
+      padding: 6px 24px;
+      border-radius: 50px;
+      margin: 10px 0;
+      border: 2px solid #90caf9;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 300;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <header>
+    <div class="hero-badge">
+      <div class="avatar" onclick="speakWelcome()" title="اضغط لسماع الترحيب">👦</div>
+      <div class="hero-info">
+        <h1>البطل حمزة أحمد جابر</h1>
+        <p>رحلة البحث عن الكنز • 100 تحدي</p>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-pill" title="النقاط">⭐ <span id="scoreVal">0</span></div>
+      <div class="stat-pill" title="المفاتيح">🔑 <span id="keysVal">0</span>/100</div>
+      <button class="btn-welcome" onclick="speakWelcome()">🔊 أهلاً يا حمزة</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>تقدم المغامرة</span>
+        <span id="progressText">0% (0 من 100 محطة)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="islands-nav" id="islandsNav"></div>
+
+    <div class="map-card">
+      <h2 class="map-title" id="mapTitle">جزيرة الغابة 🌴</h2>
+      <div class="stations-grid" id="stationsGrid"></div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-secondary" onclick="showCertificate()">🏆 شهادة البطل حمزة</button>
+      <button class="btn-secondary" onclick="resetProgress()">🔄 إعادة اللعب من البداية</button>
+    </div>
+  </main>
+
+  <!-- Quiz Modal -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeQuiz()">✕</button>
+      <div class="station-label" id="stationLabel">المحطة 1 من 100</div>
+      <div class="question-visual" id="qVisual">🍎</div>
+      <div class="question-text" id="qText">اختر الحرف الصحيح</div>
+      <div class="audio-buttons">
+        <button class="btn-sound ar" id="btnSpeakAr">🗣️ اسمع بالعربي</button>
+        <button class="btn-sound en-btn" id="btnSpeakEn">🔊 Listen in English</button>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="goNextStation()">المحطة التالية ⬅️</button>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-overlay" id="certModal">
+    <div class="cert-card">
+      <button class="close-btn" onclick="closeCert()">✕</button>
+      <div style="font-size:3.5rem;">🏆🎉👑</div>
+      <div class="cert-title">شهادة تفوق وبطولة</div>
+      <p style="font-size:1.05rem;font-weight:700;margin:4px 0;">تُمنح هذه الشهادة الذهبية إلى المغامر الذكي</p>
+      <div class="cert-name">حمزة أحمد جابر</div>
+      <p id="certStats" style="font-size:1rem;font-weight:700;color:#455a64;margin:12px 0;">
+        لقد جمع 0 مفتاحاً و 0 نقطة في رحلة الحروف الإنجليزية!
+      </p>
+      <button class="next-btn show" onclick="closeCert()">إكمال المغامرة 🚀</button>
+    </div>
+  </div>
+
+  <script>
+    // Alphabet Data (A-Z)
+    const ALPHABET = [
+      { l: 'A', s: 'a', w: 'Apple', ar: 'تفاحة', e: '🍎' },
+      { l: 'B', s: 'b', w: 'Ball', ar: 'كرة', e: '⚽' },
+      { l: 'C', s: 'c', w: 'Cat', ar: 'قطة', e: '🐱' },
+      { l: 'D', s: 'd', w: 'Dog', ar: 'كلب', e: '🐶' },
+      { l: 'E', s: 'e', w: 'Elephant', ar: 'فيل', e: '🐘' },
+      { l: 'F', s: 'f', w: 'Fish', ar: 'سمكة', e: '🐟' },
+      { l: 'G', s: 'g', w: 'Grapes', ar: 'عنب', e: '🍇' },
+      { l: 'H', s: 'h', w: 'House', ar: 'منزل', e: '🏠' },
+      { l: 'I', s: 'i', w: 'Ice cream', ar: 'آيس كريم', e: '🍦' },
+      { l: 'J', s: 'j', w: 'Juice', ar: 'عصير', e: '🧃' },
+      { l: 'K', s: 'k', w: 'Key', ar: 'مفتاح', e: '🔑' },
+      { l: 'L', s: 'l', w: 'Lion', ar: 'أسد', e: '🦁' },
+      { l: 'M', s: 'm', w: 'Monkey', ar: 'قرد', e: '🐒' },
+      { l: 'N', s: 'n', w: 'Nest', ar: 'عش', e: '🪺' },
+      { l: 'O', s: 'o', w: 'Orange', ar: 'برتقالة', e: '🍊' },
+      { l: 'P', s: 'p', w: 'Penguin', ar: 'بطريق', e: '🐧' },
+      { l: 'Q', s: 'q', w: 'Queen', ar: 'ملكة', e: '👑' },
+      { l: 'R', s: 'r', w: 'Rabbit', ar: 'أرنب', e: '🐰' },
+      { l: 'S', s: 's', w: 'Sun', ar: 'شمس', e: '☀️' },
+      { l: 'T', s: 't', w: 'Turtle', ar: 'سلحفاة', e: '🐢' },
+      { l: 'U', s: 'u', w: 'Umbrella', ar: 'مظلة', e: '☂️' },
+      { l: 'V', s: 'v', w: 'Van', ar: 'شاحنة', e: '🚐' },
+      { l: 'W', s: 'w', w: 'Whale', ar: 'حوت', e: '🐋' },
+      { l: 'X', s: 'x', w: 'Xylophone', ar: 'إكسليفون', e: '🎶' },
+      { l: 'Y', s: 'y', w: 'Yoyo', ar: 'يويو', e: '🪀' },
+      { l: 'Z', s: 'z', w: 'Zebra', ar: 'حمار وحشي', e: '🦓' }
+    ];
+
+    const ISLANDS = [
+      { id: 0, name: 'جزيرة الغابة', icon: '🌴', start: 0, end: 19 },
+      { id: 1, name: 'جزيرة البحيرة', icon: '🏝️', start: 20, end: 39 },
+      { id: 2, name: 'جزيرة الصحراء', icon: '🐪', start: 40, end: 59 },
+      { id: 3, name: 'جزيرة الجبال', icon: '⛰️', start: 60, end: 79 },
+      { id: 4, name: 'جزيرة الكنز', icon: '🏰', start: 80, end: 99 }
+    ];
+
+    // Generate 100 Deterministic Questions
+    const QUESTIONS = [];
+    for (let i = 0; i < 100; i++) {
+      const idx = i % 26;
+      const item = ALPHABET[idx];
+      const type = i % 4; // 0: emoji->letter, 1: capital->small, 2: sound->letter, 3: sequence/next letter
+
+      // Helper for 3 unique distractors
+      const getDistractors = (correctVal, field) => {
+        const set = new Set([correctVal]);
+        let step = 3;
+        while (set.size < 4) {
+          const dIdx = (idx + step + i) % 26;
+          set.add(ALPHABET[dIdx][field]);
+          step += 2;
+        }
+        return Array.from(set).sort((a, b) => (a.charCodeAt(0) + i) % 7 - (b.charCodeAt(0) + i) % 7);
+      };
+
+      if (type === 0) {
+        QUESTIONS.push({
+          id: i,
+          visual: item.e,
+          textAr: `يا حمزة، ما هو الحرف الذي تبدأ به كلمة ${item.ar} (${item.w})؟`,
+          speakAr: `يا حمزة، ما هو الحرف الذي تبدأ به كلمة ${item.ar}؟`,
+          speakEn: `${item.w}, ${item.l}`,
+          options: getDistractors(item.l, 'l'),
+          answer: item.l,
+          hint: `تلميح: كلمة ${item.w} تبدأ بالحرف ${item.l} ${item.s}!`
+        });
+      } else if (type === 1) {
+        QUESTIONS.push({
+          id: i,
+          visual: `<span class="en">${item.l}</span>`,
+          textAr: `أين أخو الحرف الكبير ${item.l} (الحرف الصغير)؟`,
+          speakAr: `يا بطل حمزة، أين الحرف الصغير للحرف ${item.l}؟`,
+          speakEn: `Small ${item.l}`,
+          options: getDistractors(item.s, 's'),
+          answer: item.s,
+          hint: `تلميح: ابحث عن الشكل الصغير للحرف ${item.l} وهو (${item.s})`
+        });
+      } else if (type === 2) {
+        QUESTIONS.push({
+          id: i,
+          visual: '🎧',
+          textAr: `استمع جيداً يا حمزة واضغط على الحرف الذي سمعته!`,
+          speakAr: `استمع إلى الصوت الإنجليزي واختر الحرف الصحيح يا حمزة`,
+          speakEn: `${item.l}... ${item.w}`,
+          options: getDistractors(item.l, 'l'),
+          answer: item.l,
+          hint: `تلميح: الكلمة هي ${item.w} (${item.ar}) وتبدأ بالحرف ${item.l}!`
+        });
+      } else {
+        const nextIdx = (idx + 1) % 26;
+        const nextItem = ALPHABET[nextIdx];
+        QUESTIONS.push({
+          id: i,
+          visual: `<span class="en">${item.l} ➜ ?</span>`,
+          textAr: `أي حرف يأتي بعد الحرف ${item.l} يا بطل؟`,
+          speakAr: `يا حمزة، ما هو الحرف الذي يأتي بعد ${item.l}؟`,
+          speakEn: `After ${item.l}, comes ${nextItem.l}`,
+          options: (() => {
+            const set = new Set([nextItem.l]);
+            let step = 2;
+            while (set.size < 4) {
+              set.add(ALPHABET[(nextIdx + step + i) % 26].l);
+              step += 3;
+            }
+            return Array.from(set).sort((a, b) => (a.charCodeAt(0) + i) % 5 - (b.charCodeAt(0) + i) % 5);
+          })(),
+          answer: nextItem.l,
+          hint: `تلميح: بعد ${item.l} يأتي حرف ${nextItem.l} مثل كلمة ${nextItem.w} ${nextItem.e}`
+        });
+      }
+    }
+
+    // State with LocalStorage
+    const STORAGE_KEY = 'hamza_treasure_100_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+      score: 0,
+      completed: [],
+      unlockedMax: 0
+    };
+
+    let currentIsland = 0;
+    let activeStationId = 0;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Web Audio API Sound Effects
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, duration, type = 'sine') {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 0.12);
+      setTimeout(() => playTone(659.25, 0.12), 110);
+      setTimeout(() => playTone(783.99, 0.25), 220);
+    }
+
+    function playWrongSound() {
+      playTone(220, 0.18, 'triangle');
+      setTimeout(() => playTone(180, 0.25, 'triangle'), 160);
+    }
+
+    // Speech Synthesis
+    function speak(text, lang = 'ar-EG') {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = lang.startsWith('en') ? 0.85 : 0.95;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakWelcome() {
+      speak('أهلاً بك يا بطل حمزة أحمد جابر! هل أنت مستعد لرحلة البحث عن الكنز؟ هيا بنا نجمع المفاتيح الذهبية!', 'ar-EG');
+    }
+
+    // UI Rendering
+    function renderAll() {
+      document.getElementById('scoreVal').textContent = state.score;
+      document.getElementById('keysVal').textContent = state.completed.length;
+      const pct = Math.round((state.completed.length / 100) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${pct}% (${state.completed.length} من 100 محطة)`;
+
+      // Islands
+      const nav = document.getElementById('islandsNav');
+      nav.innerHTML = '';
+      ISLANDS.forEach(isl => {
+        const div = document.createElement('div');
+        div.className = 'island-tab' + (isl.id === currentIsland ? ' active' : '');
+        div.innerHTML = `<span class="icon">${isl.icon}</span><div class="name">${isl.name}</div><div class="range">محطة ${isl.start + 1} - ${isl.end + 1}</div>`;
+        div.onclick = () => {
+          currentIsland = isl.id;
+          renderAll();
+        };
+        nav.appendChild(div);
+      });
+
+      // Stations Grid
+      const isl = ISLANDS[currentIsland];
+      document.getElementById('mapTitle').textContent = `${isl.name} ${isl.icon}`;
+      const grid = document.getElementById('stationsGrid');
+      grid.innerHTML = '';
+      for (let i = isl.start; i <= isl.end; i++) {
+        const btn = document.createElement('button');
+        const isDone = state.completed.includes(i);
+        const isUnlocked = i <= state.unlockedMax || isDone;
+        btn.className = 'station-btn' + (isDone ? ' completed' : (isUnlocked ? ' unlocked' : ''));
+        btn.innerHTML = `${i + 1}<span class="badge">${isDone ? '🔑' : (isUnlocked ? '⭐' : '🔒')}</span>`;
+        if (isUnlocked) {
+          btn.onclick = () => openQuiz(i);
+        }
+        grid.appendChild(btn);
+      }
+    }
+
+    function openQuiz(id) {
+      activeStationId = id;
+      const q = QUESTIONS[id];
+      document.getElementById('stationLabel').textContent = `المحطة ${id + 1} من 100`;
+      document.getElementById('qVisual').innerHTML = q.visual;
+      document.getElementById('qText').textContent = q.textAr;
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+      document.getElementById('nextBtn').className = 'next-btn';
+
+      document.getElementById('btnSpeakAr').onclick = () => speak(q.speakAr, 'ar-EG');
+      document.getElementById('btnSpeakEn').onclick = () => speak(q.speakEn, 'en-US');
+
+      const optsGrid = document.getElementById('optionsGrid');
+      optsGrid.innerHTML = '';
+      q.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'option-btn en';
+        b.textContent = opt;
+        b.onclick = () => checkAnswer(opt, b, q);
+        optsGrid.appendChild(b);
+      });
+
+      document.getElementById('quizModal').classList.add('show');
+      setTimeout(() => speak(q.speakEn, 'en-US'), 250);
+    }
+
+    function checkAnswer(selected, btnEl, q) {
+      const fb = document.getElementById('feedbackBox');
+      if (selected === q.answer) {
+        btnEl.classList.add('correct');
+        playSuccessSound();
+        launchConfetti(35);
+        fb.className = 'feedback-box show';
+        fb.textContent = '🎉 أحسنت يا بطل حمزة! إجابة صحيحة وحصلت على مفتاح ذهبي 🔑';
+        speak('أحسنت يا بطل حمزة! إجابة ممتازة!', 'ar-EG');
+
+        // Disable all option buttons
+        document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+        if (!state.completed.includes(q.id)) {
+          state.completed.push(q.id);
+          state.score += 10;
+          if (q.id + 1 > state.unlockedMax && q.id + 1 < 100) {
+            state.unlockedMax = q.id + 1;
+          }
+          saveState();
+          renderAll();
+        }
+
+        if (q.id < 99) {
+          document.getElementById('nextBtn').classList.add('show');
+        } else {
+          setTimeout(showCertificate, 900);
+        }
+      } else {
+        btnEl.classList.add('wrong');
+        playWrongSound();
+        fb.className = 'feedback-box show hint';
+        fb.textContent = `💡 ${q.hint}`;
+        speak('حاول مرة أخرى يا حمزة، أنت ذكي وستنجح!', 'ar-EG');
+      }
+    }
+
+    function closeQuiz() {
+      document.getElementById('quizModal').classList.remove('show');
+    }
+
+    function goNextStation() {
+      if (activeStationId < 99) {
+        const nextId = activeStationId + 1;
+        const targetIsland = ISLANDS.find(isl => nextId >= isl.start && nextId <= isl.end);
+        if (targetIsland) currentIsland = targetIsland.id;
+        renderAll();
+        openQuiz(nextId);
+      } else {
+        closeQuiz();
+        showCertificate();
+      }
+    }
+
+    function showCertificate() {
+      document.getElementById('certStats').textContent = `لقد جمع ${state.completed.length} مفتاحاً ذهبياً و ${state.score} نقطة في رحلة الحروف الإنجليزية!`;
+      document.getElementById('certModal').classList.add('show');
+      launchConfetti(100);
+      speak('ألف مبروك للبطل حمزة أحمد جابر! استمر في التألق والنجاح!', 'ar-EG');
+    }
+
+    function closeCert() {
+      document.getElementById('certModal').classList.remove('show');
+    }
+
+    function resetProgress() {
+      if (confirm('هل تريد إعادة بدء المغامرة من المحطة الأولى؟')) {
+        state = { score: 0, completed: [], unlockedMax: 0 };
+        currentIsland = 0;
+        saveState();
+        renderAll();
+      }
+    }
+
+    // Simple Confetti
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 50) {
+      const colors = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff', '#e040fb'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10,
+          r: Math.random() * 6 + 4,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 4 + 3
+        });
+      }
+      if (particles.length <= count) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        if (p.y > canvas.height) particles.splice(i, 1);
+      });
+      if (particles.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    // Init
+    renderAll();
+  </script>
+</body>
+</html>
